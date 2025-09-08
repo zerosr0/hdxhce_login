@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSPC PORTAL</title>
+  <link rel="stylesheet" href="loginStyle.css">
+</head>
+
+<body>
+  <section>
+    <div class="container">
+      <div class="bgSection">
+        <figure id="frame">
+          <ul class="panels">
+            <li><img src="img/main_bg1.png" alt="main background1"></li>
+            <li><img src="img/main_bg2.jpg" alt="main background2"></li>
+            <li><img src="img/main_bg3.png" alt="main background3"></li>
+            <li><img src="img/main_bg4.jpg" alt="main background4"></li>
+          </ul>
+        </figure>
+      </div>
+      <div class="bgMobile">
+        <figure>
+          <ul class="panels">
+            <li><img src="img/main_bg1.jpg" alt="main background1"></li>
+            <li><img src="img/main_bg3.jpg" alt="main background3"></li>
+          </ul>
+        </figure>
+      </div>
+      <div class="loginCont">
+        <div class="login">
+          <h2 class="logo"><img src="img/icon-brand-ci-logo.svg" alt="logo">Digital SPC LOGIN</h2>
+          <div class="loginInput">
+            <input type="text" class="user" placeholder="User ID">
+            <input type="password" class="password" placeholder="Password">
+            <select name="lang" id="lang">
+              <option value="eng">Korean</option>
+              <option value="kor">English</option>
+            </select>
+            <button class="loginBtn" href="#">LOGIN</button>
+            <div class="loginNav">
+              <div class="saveId">
+                <input type="checkbox" name="" id="">아이디 저장
+              </div>
+              <div class="findPwd"><a href="#">비밀번호 찾기</a></div>
+            </div>
+            <div class="notice">
+              <p>본 사이트는 임직원 및 인가된 사용자만 사용할 수 있으며, 사용자 접속 모니터링 및 로그를 기록하고 있습니다.
+                불법 사용 시에는 법령에 의해 민/형사상 책임을 질 수 있습니다.</p>
+              <span>ⓒ 2025 HDX / HCE Corporation.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+</body>
+<script>
+  const bgSection = document.querySelector('.bgSection');
+  const bgMobile = document.querySelector('.bgMobile');
+  const frame = bgSection.querySelector('#frame');
+  const panels = frame.querySelectorAll('.panels li');
+
+
+  const len = panels.length - 1;
+  const interval = 4000;
+  let vsNum = 0;
+  let timer = null;
+
+
+  window.onload = () => {
+    startRolling();
+  };
+
+  // window.addEventListener("resize", () => {
+  //   if (window.innerWidth >= 1200) {
+  //     bgSection.classList.add('on');
+  //     bgMobile.classList.remove('on');
+  //   } else {
+  //     bgMobile.classList.add('on');
+  //     bgSection.classList.remove('on');
+  //   }
+  // })
+
+  //패널 활성화함수
+  function activation(index) {
+    for (const el of panels) el.classList.remove('on');
+    panels[index].classList.add('on');
+    vsNum = index;
+  }
+  //롤링함수
+  function rolling() {
+    vsNum < len ? vsNum++ : (vsNum = 0);
+    activation(vsNum);
+  }
+  //롤링 시작 함수
+  function startRolling() {
+    activation(vsNum);
+    timer = setInterval(rolling, interval);
+  }
+
+</script>
+
+</html>
